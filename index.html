@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HND Oficial - Promoção</title>
+    <style>
+        :root { --cor-primaria: #ff007f; --cor-secundaria: #25d366; --dark: #111; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; color: #333; background: #fff; text-align: center; }
+        
+        .topo-aviso { background: #000; color: #fff; padding: 10px; font-size: 13px; font-weight: bold; text-transform: uppercase; }
+        header { padding: 20px; }
+        h1 { font-size: 22px; color: var(--dark); margin-bottom: 15px; }
+        .highlight { color: var(--cor-primaria); font-weight: bold; }
+        
+        .timer-box { background: #ffeb3b; color: #d60065; padding: 10px; font-weight: bold; border-radius: 5px; display: inline-block; margin-bottom: 20px; border: 2px solid #d60065; }
+
+        .video-box-principal { width: 95%; max-width: 600px; margin: 0 auto; border: 4px solid #f1f1f1; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        video { width: 100%; display: block; background: #000; }
+
+        .urgencia-live { background: #fff2f7; padding: 12px; margin: 20px 0; font-size: 16px; border-top: 1px solid #ffd1e3; border-bottom: 1px solid #ffd1e3; }
+        .live-count { color: #d60065; font-weight: bold; }
+
+        /* SEÇÃO DOS KITS LADO A LADO */
+        .kits-section { background: #f9f9f9; padding: 40px 10px; }
+        .kits-container { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); /* Cria 3 colunas iguais */
+            gap: 20px; 
+            max-width: 1000px; 
+            margin: 0 auto; 
+        }
+        .kit-card { 
+            border: 2px solid #eee; 
+            border-radius: 15px; 
+            padding: 20px; 
+            background: #fff; 
+            position: relative; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .kit-card.mais-vendido { border-color: var(--cor-primaria); transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.1); z-index: 2; }
+        .selo-combo { background: var(--cor-primaria); color: white; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); padding: 5px 15px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+        .preco { font-size: 2.2rem; font-weight: bold; color: var(--dark); margin: 10px 0; }
+        
+        .btn-comprar { background: #25d366; color: white; padding: 15px; border-radius: 50px; font-size: 1rem; font-weight: bold; text-decoration: none; display: block; margin-top: auto; animation: pulse 1.5s infinite; text-transform: uppercase; }
+        @keyframes pulse { 0% {transform: scale(1);} 70% {transform: scale(1.03);} 100% {transform: scale(1);} }
+
+        /* PROVA SOCIAL EM LINHA */
+        .grid-videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 900px; margin: 20px auto; padding: 0 10px; }
+        .video-card { border-radius: 10px; overflow: hidden; border: 1px solid #eee; }
+
+        /* RODAPÉ DE SEGURANÇA */
+        footer { background: #f1f1f1; padding: 40px 20px; margin-top: 40px; border-top: 1px solid #ddd; }
+        .selos-pagamento { max-width: 300px; margin: 0 auto 20px; display: block; }
+        .selos-seguranca { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .selo-item { background: #fff; border: 1px solid #ccc; padding: 8px 15px; border-radius: 5px; font-size: 12px; font-weight: bold; color: #28a745; }
+
+        .btn-zap { background: #128c7e; color: #fff; padding: 15px 25px; text-decoration: none; border-radius: 10px; display: inline-block; margin: 20px 0; font-weight: bold; }
+
+        /* AJUSTE PARA CELULAR */
+        @media (max-width: 768px) {
+            .kits-container { grid-template-columns: 1fr; } /* No celular volta a ser uma coluna */
+            .grid-videos { grid-template-columns: 1fr; }
+            .kit-card.mais-vendido { transform: scale(1); margin: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topo-aviso">🚨 OFERTA EXCLUSIVA: FRETE GRÁTIS DISPONÍVEL POR TEMPO LIMITADO</div>
+
+    <header>
+        <h1>Cansada de ver seu cabelo no ralo e as unhas quebrando?<br>
+        <span class="highlight">O tratamento capilar mais desejado do Brasil!</span></h1>
+        
+        <div class="timer-box">PROMOÇÃO TERMINA EM: <span id="timer">05:00</span></div>
+
+        <div class="video-box-principal">
+            <video controls>
+                <source src="videos/video-principal.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="urgencia-live">
+            👀 <span id="vistas" class="live-count">842</span> pessoas assistindo agora. | 🛒 <span id="vendas" class="live-count">1.087</span> kits vendidos hoje!
+        </div>
+    </header>
+
+    <section class="kits-section">
+        <h2>ESCOLHA O SEU TRATAMENTO:</h2>
+        <div class="kits-container">
+            <div class="kit-card">
+                <h3>1 POTE<br>(30 DIAS)</h3>
+                <div class="preco">R$ 97,00</div>
+                <p style="font-size:13px;">Experimente o poder do HND</p>
+                <a href="https://themart.com.br/checkout/tmpl_BYMbz9NBJF?af=tmus_SnAnsAh_gY" class="btn-comprar">COMPRAR AGORA</a>
+            </div>
+
+            <div class="kit-card mais-vendido">
+                <div class="selo-combo">MAIS PEDIDO ⭐</div>
+                <h3>3 POTES<br>(90 DIAS)</h3>
+                <div class="preco">R$ 197,00</div>
+                <p style="font-size:13px;"><strong>Resultado visível e duradouro</strong></p>
+                <a href="https://themart.com.br/checkout/tmpl_we_2spdVb4?af=tmus_SnAnsAh_gY" class="btn-comprar">QUERO ESTE</a>
+            </div>
+
+            <div class="kit-card">
+                <h3>6 POTES<br>(180 DIAS)</h3>
+                <div class="preco">R$ 297,00</div>
+                <p style="font-size:13px;">Tratamento completo de salão</p>
+                <a href="https://themart.com.br/checkout/tmpl_e2yueS8guO?af=tmus_SnAnsAh_gY" class="btn-comprar">COMPRAR AGORA</a>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 40px 0;">
+        <h2 class="highlight">TRANSFORMAÇÕES REAIS</h2>
+        <div class="grid-videos">
+            <div class="video-box"><video controls><source src="marina.mp4" type="video/mp4"></video></div>
+            <div class="video-box"><video controls><source src="depoimento1.mp4" type="video/mp4"></video></div>
+            <div class="video-box"><video controls><source src="depoimento2.mp4" type="video/mp4"></video></div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/5533991372402?text=Oi Caroline, tenho uma dúvida sobre o HND!" class="btn-zap">
+        DÚVIDAS? FALE COMIGO NO WHATSAPP
+    </a>
+
+    <footer>
+        <p><strong>FORMAS DE PAGAMENTO ACEITAS:</strong></p>
+        <img src="https://logodownload.org/wp-content/uploads/2019/09/cartao-credito-logo.png" class="selos-pagamento" alt="Pagamentos">
+        
+        <div class="selos-seguranca">
+            <div class="selo-item">🛡️ SITE 100% SEGURO</div>
+            <div class="selo-item">🔐 COMPRA BLINDADA</div>
+            <div class="selo-item">✅ GARANTIA TOTAL</div>
+        </div>
+    </footer>
+
+    <script>
+        function startTimer(duration, display) {
+            var timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+                display.textContent = (minutes < 10 ? "0" + minutes : minutes) + ":" + (seconds < 10 ? "0" + seconds : seconds);
+                if (--timer < 0) { timer = duration; }
+            }, 1000);
+        }
+        window.onload = function () { startTimer(60 * 5, document.querySelector('#timer')); };
+
+        let v = 842; let s = 1087;
+        setInterval(() => { v += Math.floor(Math.random() * 5); document.getElementById('vistas').innerText = v; }, 2500);
+        setInterval(() => { s += Math.floor(Math.random() * 2); document.getElementById('vendas').innerText = s; }, 4000);
+    </script>
+
+</body>
+</html>
